@@ -1,0 +1,123 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Laporan QA/QC - Bengkelku</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #222; line-height: 1.5; }
+h1 { font-size: 22pt; color: #1976d2; margin-bottom: 4px; }
+h2 { font-size: 15pt; color: #1976d2; border-bottom: 2px solid #1976d2; padding-bottom: 3px; margin-top: 26px; }
+h3 { font-size: 12pt; color: #333; margin-top: 18px; }
+p { margin: 6px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+th { background: #1976d2; color: #fff; padding: 7px; text-align: left; border: 1px solid #1565c0; }
+td { padding: 6px; border: 1px solid #ccc; vertical-align: top; }
+.crit { color: #c00000; font-weight: bold; }
+.high { color: #e65100; font-weight: bold; }
+.med { color: #b58900; font-weight: bold; }
+.low { color: #2e7d32; font-weight: bold; }
+.box { background: #f2f6fc; border-left: 4px solid #1976d2; padding: 10px 14px; margin: 12px 0; }
+ul, ol { margin: 6px 0 6px 18px; }
+li { margin: 3px 0; }
+.small { font-size: 9pt; color: #666; }
+.shot { text-align:center; margin: 14px 0; }
+.shot img { width: 560px; border: 1px solid #999; }
+.cap { font-size: 9pt; color: #555; font-style: italic; margin-top: 4px; }
+</style></head>
+<body>
+
+<h1>Laporan QA/QC Website Bengkelku</h1>
+<p><b>Dari:</b> Tim Klien &nbsp;|&nbsp; <b>Kepada:</b> Tim Developer</p>
+<p><b>Objek:</b> bengkelku.online (produksi) &amp; beta.bengkelku.online (pengembangan)</p>
+<p><b>Tanggal:</b> 1 Desember 2026</p>
+
+<div class="box">
+<p>Halo Tim Developer,</p>
+<p>Terima kasih sudah menyiapkan kedua versi website Bengkelku. Kami sudah melakukan pengecekan menyeluruh (QA/QC) pada kedua alamat tersebut dan menyusun laporan ini agar mudah ditindaklanjuti. Secara umum fondasinya sudah bagus, namun ada beberapa hal penting yang perlu diperbaiki terutama yang berdampak ke SEO, kemudahan pengguna, dan fungsi tombol. Agar lebih jelas, kami sertakan juga screenshot beserta penanda (highlight merah) pada bagian-bagian yang perlu diperbaiki di bagian akhir dokumen. Mohon dibantu perbaikannya ya.</p>
+</div>
+
+<h2>1. Ringkasan Kondisi</h2>
+<p>Kedua website dibangun dengan kerangka yang sama (Nuxt.js + Vuetify). Perbedaan utamanya: versi produksi sudah terisi data produk, sedangkan versi beta masih kosong (banner, produk, dan blog belum tampil). Sayangnya, sebagian besar masalah struktural muncul di kedua versi.</p>
+
+<table>
+<tr><th>Aspek</th><th>bengkelku.online (Produksi)</th><th>beta.bengkelku.online</th></tr>
+<tr><td>Konten dinamis</td><td>Terisi (produk, kategori)</td><td>Masih kosong (beta)</td></tr>
+<tr><td>Atribut bahasa (lang)</td><td class="crit">Salah: "en"</td><td class="crit">Salah: "en"</td></tr>
+<tr><td>Meta description</td><td class="crit">Kosong</td><td class="crit">Kosong</td></tr>
+<tr><td>OG / Twitter / Canonical / Data Terstruktur</td><td class="crit">Tidak ada</td><td class="crit">Tidak ada</td></tr>
+<tr><td>Form pencarian &amp; newsletter</td><td class="crit">Tidak berfungsi (tanpa form)</td><td class="crit">Tidak berfungsi</td></tr>
+<tr><td>Aksesibilitas</td><td class="high">Perlu banyak perbaikan</td><td class="high">Perlu banyak perbaikan</td></tr>
+</table>
+
+<h2>2. Masalah Kritis (Mohon Diprioritaskan)</h2>
+<ol>
+<li><span class="crit">Atribut bahasa salah.</span> Website berbahasa Indonesia tetapi ditandai <code>lang="en"</code>. Ini membingungkan pembaca layar dan kurang baik untuk SEO. Mohon diubah ke <code>lang="id"</code>.</li>
+<li><span class="crit">Meta deskripsi kosong.</span> Kolom deskripsi pada halaman masih kosong sehingga saat dibagikan ke WhatsApp/Instagram tidak ada ringkasan yang muncul. Mohon diisi deskripsi toko/produk.</li>
+<li><span class="crit">Form pencarian &amp; newsletter tidak berfungsi.</span> Input pencarian dan input email di footer tidak dibungkus elemen form dan tombolnya tidak mengirim data ke server. Mohon dibuat agar benar-benar bisa submit.</li>
+<li><span class="crit">Ada 4 gambar produk tanpa sumber (kosong).</span> Akibatnya gambar tidak muncul/blank. Mohon diperbaiki sumber gambarnya.</li>
+<li><span class="crit">Tombol FAQ tidak berfungsi.</span> Tombol FAQ tidak mengarah ke mana pun. Mohon dihubungkan ke halaman bantuan atau dibuat membuka panel.</li>
+<li><span class="crit">Tombol media sosial bukan tautan.</span> Ikon Twitter/Facebook/Instagram/TikTok tidak bisa diklik untuk membuka akun resmi. Mohon diubah menjadi tautan.</li>
+<li><span class="crit">Tautan "Bantuan" salah tujuan.</span> Di footer, menu "Bantuan" justru mengarah ke halaman "Tentang Kami". Mohon diarahkan ke halaman bantuan yang benar.</li>
+<li><span class="crit">Kolom footer PRODUK &amp; BLOG kosong.</span> Mohon diisi tautan produk dan artikel.</li>
+<li><span class="crit">Peringatan keamanan (nonce "undefined").</span> Ada penanda keamanan yang belum terpasang dengan benar. Mohon disetel agar proteksi CSP berjalan.</li>
+<li><span class="crit">Tidak ada judul utama (H1).</span> Struktur judul halaman melompat. Mohon ditambahkan satu H1 yang jelas di setiap halaman.</li>
+</ol>
+
+<h2>3. Prioritas Tinggi (SEO &amp; Aksesibilitas)</h2>
+<ul>
+<li><span class="high">Belum ada canonical, Open Graph, Twitter Card, dan data terstruktur (JSON-LD).</span> Mohon ditambahkan agar tampilan saat dibagikan lebih menarik dan mendukung SEO.</li>
+<li><span class="high">Judul halaman masih generik ("Bengkelku").</span> Mohon ditambah kata kunci, misalnya "Bengkelku - Sparepart &amp; Oli Otomotif Terlengkap".</li>
+<li><span class="high">Tidak ada tautan lewati (skip-link) ke konten utama.</span> Mohon ditambahkan untuk pengguna keyboard.</li>
+<li><span class="high">Input pencarian &amp; newsletter tanpa label.</span> Mohon ditambahkan label yang sesuai.</li>
+<li><span class="high">Banyak gambar tanpa teks alternatif (alt).</span> Mohon dilengkapi, terutama logo dan gambar produk.</li>
+<li><span class="high">Font &amp; ikon memblokir render.</span> Mohon tambahkan preconnect dan kurangi varian font Roboto yang terlalu banyak.</li>
+</ul>
+
+<h2>4. Prioritas Sedang (Performa &amp; Konten)</h2>
+<ul>
+<li><span class="med">Banyak gambar berbasis base64 (pemisah/spacer) yang memperbesar halaman.</span> Mohon diganti dengan garis CSS biasa.</li>
+<li><span class="med">Gambar belum menggunakan format modern (WebP) dan belum lazy-load.</span> Mohon dioptimalkan.</li>
+<li><span class="med">Subtitle "PRODUK TERLARIS" kosong dan baris blog kosong.</span> Mohon diisi konten.</li>
+<li><span class="med">Versi beta belum terisi data (banner/produk/blog).</span> Mohon dilengkapi sebelum rilis.</li>
+<li><span class="med">Ada CSS ganda dan section yang tidak terpakai (flash sale, new product).</span> Mohon dirapikan.</li>
+</ul>
+
+<h2>5. Tabel Prioritas Perbaikan</h2>
+<table>
+<tr><th>No</th><th>Prioritas</th><th>Masalah</th><th>Estimasi</th></tr>
+<tr><td>1</td><td class="crit">Kritis</td><td>Ubah lang="en" menjadi "id"</td><td>Sangat cepat</td></tr>
+<tr><td>2</td><td class="crit">Kritis</td><td>Isi meta description + OG + canonical + JSON-LD</td><td>Cepat</td></tr>
+<tr><td>3</td><td class="crit">Kritis</td><td>Bungkus form pencarian &amp; newsletter agar berfungsi</td><td>Sedang</td></tr>
+<tr><td>4</td><td class="crit">Kritis</td><td>Perbaiki 4 gambar produk kosong</td><td>Cepat</td></tr>
+<tr><td>5</td><td class="crit">Kritis</td><td>Perbaiki tombol FAQ &amp; jadikan sosmed sebagai tautan</td><td>Cepat</td></tr>
+<tr><td>6</td><td class="crit">Kritis</td><td>Perbaiki tautan "Bantuan" &amp; isi kolom footer</td><td>Cepat</td></tr>
+<tr><td>7</td><td class="crit">Kritis</td><td>Perbaiki nonce keamanan (CSP)</td><td>Sedang</td></tr>
+<tr><td>8</td><td class="high">Tinggi</td><td>Tambah H1 &amp; rapikan struktur judul</td><td>Cepat</td></tr>
+<tr><td>9</td><td class="high">Tinggi</td><td>Tambah skip-link &amp; label form</td><td>Cepat</td></tr>
+<tr><td>10</td><td class="high">Tinggi</td><td>Preconnect + kurangi varian font + subset ikon</td><td>Sedang</td></tr>
+<tr><td>11</td><td class="med">Sedang</td><td>Ganti base64 spacer, lazy-load, WebP</td><td>Sedang</td></tr>
+<tr><td>12</td><td class="med">Sedang</td><td>Isi konten versi beta (banner/produk/blog)</td><td>Besar</td></tr>
+<tr><td>13</td><td class="low">Rendah</td><td>Hapus CSS ganda &amp; section tak terpakai</td><td>Cepat</td></tr>
+</table>
+
+<h2>6. Screenshot &amp; Penanda Masalah</h2>
+<p>Berikut tangkapan layar kedua website. Bagian yang perlu diperbaiki kami beri <span class="crit">kotak merah dan nomor</span> sesuai legenda di bawah tiap gambar.</p>
+
+<h3>6.1 bengkelku.online (Produksi)</h3>
+<div class="shot">
+  <img src="file:///C:/xampp/htdocs/experimen/screenshots/prod-annot.png" alt="Screenshot produksi dengan highlight">
+  <div class="cap">Gambar 1 — Penanda 1 s.d 7 pada bengkelku.online (lihat legenda pada gambar).</div>
+</div>
+
+<h3>6.2 beta.bengkelku.online (Beta)</h3>
+<div class="shot">
+  <img src="file:///C:/xampp/htdocs/experimen/screenshots/beta-annot.png" alt="Screenshot beta dengan highlight">
+  <div class="cap">Gambar 2 — Penanda 1 s.d 7 pada beta.bengkelku.online (lihat legenda pada gambar).</div>
+</div>
+
+<h2>7. Penutup</h2>
+<p>Demikian laporan dari kami. Secara keseluruhan fondasi website sudah baik, hanya perlu dirapikan pada bagian yang kami tandai kritis terlebih dahulu agar website lebih optimal, mudah digunakan, dan lebih baik di mesin pencari. Jika ada bagian yang kurang jelas atau butuh diskusi lebih lanjut, kami siap diajak koordinasi. Terima kasih banyak atas kerja samanya.</p>
+
+<p class="small">Catatan: Dokumen ini merupakan hasil pemeriksaan QA/QC pada tanggal 1 Desember 2026 dan dapat berubah seiring perkembangan website.</p>
+
+</body>
+</html>
